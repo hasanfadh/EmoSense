@@ -126,3 +126,23 @@ def analyze_youtube(request):
             'error': f'Terjadi kesalahan: {str(e)}'
         }, status=500)
 
+def extract_video_id(url):
+    """
+    Extract video ID dari URL YouTube
+    Support format:
+    - https://www.youtube.com/watch?v=VIDEO_ID
+    - https://youtu.be/VIDEO_ID
+    """
+    import re
+    patterns = [
+        r'(?:youtube\.com\/watch\?v=)([^&\n]+)',
+        r'(?:youtu\.be\/)([^&\n]+)',
+        r'(?:youtube\.com\/embed\/)([^&\n]+)'
+    ]
+    
+    for pattern in patterns:
+        match = re.search(pattern, url)
+        if match:
+            return match.group(1)
+    
+    return None
