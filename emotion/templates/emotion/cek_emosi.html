@@ -231,6 +231,18 @@
             });
 
         });
+
+        function showLoading() {
+            document.getElementById('loadingIndicator').style.display = 'block';
+            document.getElementById('resultSection').style.display = 'none';
+            document.getElementById('analyzeYoutubeBtn').disabled = true;
+        }
+
+        function hideLoading() {
+            document.getElementById('loadingIndicator').style.display = 'none';
+            document.getElementById('analyzeYoutubeBtn').disabled = false;
+        }
+        
     </script>
 </body>
 </html>
