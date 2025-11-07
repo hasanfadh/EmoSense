@@ -243,6 +243,79 @@
             document.getElementById('analyzeYoutubeBtn').disabled = false;
         }
         
+        function displayResult(data, type) {
+            // Set emotion icon & label
+            const emotionIcons = {
+                'Senang': '😊',
+                'Sedih': '😢',
+                'Marah': '😠',
+                'Takut': '😨'
+            };
+
+            document.getElementById('emotionIcon').textContent = emotionIcons[data.emotion];
+            document.getElementById('emotionLabel').textContent = data.emotion;
+
+            // Set confidence score
+            const confidence = data.confidence.toFixed(1);
+            document.getElementById('confidenceScore').textContent = confidence + '%';
+            document.getElementById('confidenceBar').style.width = confidence + '%';
+
+
+            // Display detailed scores
+            let scoresHtml = '';
+            for (const [emotion, score] of Object.entries(data.all_scores)) {
+                const percentage = score.toFixed(1);
+                scoresHtml += `
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between mb-1">
+                            <span>${emotion}</span>
+                            <strong>${percentage}%</strong>
+                        </div>
+                        <div class="progress" style="height: 25px;">
+                            <div class="progress-bar ${getProgressBarClass(emotion)}" style="width: ${percentage}%"></div>
+                        </div>
+                    </div>
+                `;
+            }
+            document.getElementById('detailScores').innerHTML = scoresHtml;
+
+            // Show/hide YouTube info
+            if (type === 'youtube') {
+                document.getElementById('youtubeInfo').style.display = 'block';
+                document.getElementById('totalComments').textContent = data.total_comments;
+                
+                // Display comments list
+                if (data.comments && data.comments.length > 0) {
+                    commentsData = data.comments;
+                    displayComments(commentsData);
+                    document.getElementById('commentsSection').style.display = 'block';
+                }
+            } else {
+                document.getElementById('youtubeInfo').style.display = 'none';
+                document.getElementById('commentsSection').style.display = 'none';
+            }
+
+            // Show saved info
+            if (data.saved) {
+                document.getElementById('savedInfo').style.display = 'block';
+                document.getElementById('savedMessage').textContent = data.message;
+                // Update link riwayat jika ada
+                const historyLink = document.getElementById('viewHistoryLink');
+                if (historyLink) {
+                    historyLink.href = '/history/riwayat/'; // sesuaikan URL-mu
+                }
+            } else {
+                document.getElementById('savedInfo').style.display = 'none';
+            }
+
+            // Create chart
+            createChart(data.all_scores);
+
+            // Show result section
+            document.getElementById('resultSection').style.display = 'block';
+            document.getElementById('resultSection').scrollIntoView({ behavior: 'smooth' });
+        }
+        
     </script>
 </body>
 </html>
