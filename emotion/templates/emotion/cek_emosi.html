@@ -53,6 +53,30 @@
             {% endif %}
 
         </div>
+        <!-- YouTube Input Form -->
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h4 class="card-title mb-4">Link Video YouTube</h4>
+                <form id="youtubeForm">
+                    <div class="mb-3">
+                        <input type="url" class="form-control" name="youtube_url" placeholder="https://www.youtube.com/watch?v=VIDEO_ID">
+                        <div class="form-text">
+                            Contoh: https://www.youtube.com/watch?v=VIDEO_ID
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <input type="number" class="form-control" name="max_comments" value="20" min="10" max="100">
+                        <div class="form-text">
+                            Jumlah komentar yang akan dianalisis (10-100)
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-danger btn-lg w-100" id="analyzeYoutubeBtn">
+                        <i class="bi bi-youtube"></i> Analisis Komentar
+                    </button>
+                </form>
+            </div>
+        </div>
+
     </div>
 </body>
 </html>
