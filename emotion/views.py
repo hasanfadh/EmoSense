@@ -146,3 +146,38 @@ def extract_video_id(url):
             return match.group(1)
     
     return None
+
+def fetch_youtube_comments(video_id, max_results=50):
+    """
+    Fetch komentar dari YouTube menggunakan Google API
+    """
+    from googleapiclient.discovery import build
+    from django.conf import settings
+    
+    try:
+        youtube = build(
+            settings.YOUTUBE_API_SERVICE_NAME,
+            settings.YOUTUBE_API_VERSION,
+            developerKey=settings.GOOGLE_API_KEY
+        )
+        
+        request = youtube.commentThreads().list(
+            part='snippet',
+            videoId=video_id,
+            maxResults=min(max_results, 100),
+            order='relevance',
+            textFormat='plainText'
+        )
+        
+        response = request.execute()
+        
+        comments = []
+        for item in response.get('items', []):
+            comment = item['snippet']['topLevelComment']['snippet']['textDisplay']
+            comments.append(comment)
+        
+        return comments
+        
+    except Exception as e:
+        print(f"Error fetching comments: {str(e)}")
+        return []
