@@ -37,6 +37,21 @@
             <p class="lead text-muted">
                 Analisis emosi dari komentar YouTube menggunakan AI
             </p>
+
+            {% if not user.is_authenticated %}
+            <div class="alert alert-warning mt-3">
+                <i class="bi bi-info-circle"></i>
+                <strong>Informasi:</strong> Anda belum login. Hasil analisis tidak akan tersimpan.
+                <a href="{% url 'users:login' %}" class="alert-link">Login sekarang</a> untuk menyimpan riwayat.
+            </div>
+            {% else %}
+            <div class="alert alert-success mt-3">
+                <i class="bi bi-check-circle"></i>
+                <strong>Hai, {{ user.username }}!</strong> Hasil analisis akan otomatis tersimpan ke riwayat Anda.
+                <a href="{% url 'history:list' %}" class="alert-link">Lihat Riwayat</a>
+            </div>
+            {% endif %}
+
         </div>
     </div>
 </body>
