@@ -185,5 +185,52 @@
     <!-- Chart.js -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
   
+    <script>
+        let emotionChart = null;
+        let commentsData = [];
+
+        // Handle YouTube Form Submit
+        document.getElementById('youtubeForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const url = document.querySelector('input[name="youtube_url"]').value;
+            const maxComments = document.querySelector('input[name="max_comments"]').value;
+
+            if (!url.trim()) {
+                alert('Link YouTube tidak boleh kosong!');
+                return;
+            }
+
+            showLoading();
+
+            // Kirim data ke API Django untuk analisis YouTube
+            fetch('/analyze-youtube/', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                    'X-CSRFToken': getCookie('csrftoken')
+                },
+                body: new URLSearchParams({
+                    youtube_url: url,
+                    max_comments: maxComments
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                hideLoading();
+
+                if (data.error) {
+                    alert(data.error);
+                    return;
+                }
+
+                displayResult(data, 'youtube');
+            })
+            .catch(error => {
+                hideLoading();
+                alert('Terjadi kesalahan saat memproses: ' + error);
+            });
+
+        });
+    </script>
 </body>
 </html>
