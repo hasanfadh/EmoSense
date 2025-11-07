@@ -85,6 +85,99 @@
             <p class="mt-2 text-white">Sedang menganalisis...</p>
         </div>
         
+        <!-- Result Section -->
+        <div id="resultSection" class="mt-5" style="display: none;">
+            <div class="card shadow-lg">
+                <div class="card-header bg-secondary text-white">
+                    <h4 class="mb-0">Hasil Analisis</h4>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <!-- Main Result -->
+                        <div class="col-md-4 text-center mb-4">
+                            <div id="emotionIcon" style="font-size: 6rem;"></div>
+                            <h2 id="emotionLabel" class="mt-3"></h2>
+                            <div class="mt-3">
+                                <h5 class="text-muted">Confidence Score</h5>
+                                <h3 id="confidenceScore" class="text-primary"></h3>
+                                <div class="progress mt-2" style="height: 30px;">
+                                    <div id="confidenceBar" class="progress-bar bg-success" role="progressbar" style="width: 0%"></div>
+                                </div>
+                            </div>
+                            <div id="savedInfo" class="alert alert-success mt-3" style="display: none;">
+                                <i class="bi bi-check-circle"></i>
+                                <span id="savedMessage"></span>
+                                <a href="{% url 'history:list' %}" id="viewHistoryLink" class="alert-link">Lihat Riwayat</a>
+                            </div>
+                        </div>
+
+                        <!-- Detailed Scores -->
+                        <div class="col-md-8">
+                            <h5 class="mb-3">Detail Skor Semua Emosi</h5>
+                            <div id="detailScores"></div>
+
+                            <!-- Chart -->
+                            <div class="mt-4">
+                                <canvas id="emotionChart"></canvas>
+                            </div>
+
+                            <!-- YouTube specific info -->
+                            <div id="youtubeInfo" style="display: none;" class="mt-4">
+                                <div class="alert alert-info">
+                                    <strong>Total Komentar Dianalisis:</strong> <span id="totalComments"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="text-center mt-4">
+                        <button class="btn btn-outline-primary" onclick="resetForm()">
+                            <i class="bi bi-arrow-clockwise"></i> Analisis Lagi
+                        </button>
+                        {% if user.is_authenticated %}
+                            <a href="{% url 'history:list' %}" class="btn btn-success">
+                                <i class="bi bi-clock-history"></i> Lihat Riwayat Saya
+                            </a>
+                        {% else %}
+                            <a href="{% url 'users:login' %}" class="btn btn-warning">
+                                <i class="bi bi-box-arrow-in-right"></i> Login untuk Simpan Hasil
+                            </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Comments List Section -->
+            <div id="commentsSection" class="card shadow-lg mt-4" style="display: none;">
+                <div class="card-header bg-secondary text-white">
+                    <h4 class="mb-0">Daftar Komentar & Emosi</h4>
+                </div>
+                <div class="card-body">
+                    <!-- Filter Buttons -->
+                    <div class="d-flex filter-buttons mb-4">
+                        <button class="btn btn-sm btn-outline-secondary filter-btn active" data-filter="all">
+                            <i class="bi bi-list"></i> Semua
+                        </button>
+                        <button class="btn btn-sm btn-outline-success filter-btn" data-filter="Senang">
+                            Senang
+                        </button>
+                        <button class="btn btn-sm btn-outline-info filter-btn" data-filter="Sedih">
+                            Sedih
+                        </button>
+                        <button class="btn btn-sm btn-outline-danger filter-btn" data-filter="Marah">
+                            Marah
+                        </button>
+                        <button class="btn btn-sm btn-outline-warning filter-btn" data-filter="Takut">
+                            Takut
+                        </button>
+                    </div>
+
+                    <!-- Comments Container -->
+                    <div id="commentsList"></div>
+                </div>
+            </div>
+        </div>
     </div>
 </body>
 </html>
