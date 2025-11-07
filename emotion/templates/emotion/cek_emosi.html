@@ -374,6 +374,16 @@
             }
         });
         
+        function getProgressBarClass(emotion) {
+            const classes = {
+                'Senang': 'bg-success',
+                'Sedih': 'bg-info',
+                'Marah': 'bg-danger',
+                'Takut': 'bg-warning'
+            };
+            return classes[emotion] || 'bg-secondary';
+        }
+        
     </script>
 </body>
 </html>
