@@ -11,4 +11,24 @@ from datetime import datetime, timedelta
 import json
 import csv
 
+# ==========================================
+# CEK EMOSI VIEWS (Bisa Guest)
+# ==========================================
+
+def cek_emosi(request):
+    """
+    Halaman utama cek emosi
+    Bisa diakses tanpa login (guest)
+    """
+    text_form = TextEmotionForm()
+    youtube_form = YouTubeEmotionForm()
+    
+    context = {
+        'text_form': text_form,
+        'youtube_form': youtube_form,
+        'user_logged_in': request.user.is_authenticated
+    }
+    
+    return render(request, 'emotion/cek_emosi.html', context)
+
 # Create your views here.
