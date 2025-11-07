@@ -384,6 +384,50 @@
             return classes[emotion] || 'bg-secondary';
         }
         
+        function createChart(scores) {
+            const ctx = document.getElementById('emotionChart').getContext('2d');
+
+            // Destroy previous chart if exists
+            if (emotionChart) {
+                emotionChart.destroy();
+            }
+
+            const labels = Object.keys(scores);
+            const data = Object.values(scores);
+
+            emotionChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        data: data,
+                        backgroundColor: [
+                            'rgba(40, 167, 69, 0.8)',
+                            'rgba(23, 162, 184, 0.8)',
+                            'rgba(220, 53, 69, 0.8)',
+                            'rgba(255, 193, 7, 0.8)'
+                        ],
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.label + ': ' + context.parsed.toFixed(1) + '%';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        
     </script>
 </body>
 </html>
