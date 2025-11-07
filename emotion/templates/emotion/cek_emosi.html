@@ -316,6 +316,43 @@
             document.getElementById('resultSection').scrollIntoView({ behavior: 'smooth' });
         }
         
+        function displayComments(comments, filter = 'all') {
+            const emotionIcons = {
+                'Senang': '😊',
+                'Sedih': '😢',
+                'Marah': '😠',
+                'Takut': '😨'
+            };
+
+            const filteredComments = filter === 'all' 
+                ? comments 
+                : comments.filter(c => c.emotion === filter);
+
+            let html = '';
+            filteredComments.forEach((comment, index) => {
+                const emotionClass = `emotion-${comment.emotion.toLowerCase()}`;
+                html += `
+                    <div class="comment-item p-3 mb-3 rounded">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <span class="emotion-badge ${emotionClass}">
+                                ${emotionIcons[comment.emotion]} ${comment.emotion}
+                            </span>
+                            <small class="text-muted">
+                                <i class="bi bi-graph-up"></i> ${comment.confidence.toFixed(1)}%
+                            </small>
+                        </div>
+                        <p class="comment-text mb-0">${escapeHtml(comment.text)}</p>
+                    </div>
+                `;
+            });
+
+            if (filteredComments.length === 0) {
+                html = '<div class="alert alert-info">Tidak ada komentar dengan filter ini.</div>';
+            }
+
+            document.getElementById('commentsList').innerHTML = html;
+        }
+        
     </script>
 </body>
 </html>
