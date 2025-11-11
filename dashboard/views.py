@@ -6,13 +6,18 @@ from emotion.models import CekEmosi
 
 # @admin_required
 def dashboard_home(request):
+
     #Total user dan total cek emosi (Statistik Cards)
     total_users = User.objects.count()
     total_cek_emosi = CekEmosi.objects.count()
+
+    #5 User Terbaru (Recent 5 Users)
+    recent_users = User.objects.order_by('-date_joined')[:5]
     
     context = {
         'total_users': total_users,
         'total_cek_emosi': total_cek_emosi,
+        'recent_users': recent_users,
     }
 
     return render(request, 'dashboard/home.html', context)
