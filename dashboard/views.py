@@ -14,6 +14,9 @@ def dashboard_home(request):
     #5 User Terbaru (Recent 5 Users)
     recent_users = User.objects.order_by('-date_joined')[:5]
     
+    #5 Cek Emosi Terbaru (Recent 5 Cek Emosi)
+    recent_cek_emosi = CekEmosi.objects.select_related('user').order_by('-tanggal')[:5]
+    
     context = {
         'total_users': total_users,
         'total_cek_emosi': total_cek_emosi,
