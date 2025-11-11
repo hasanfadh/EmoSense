@@ -66,6 +66,209 @@
             position: relative;
             overflow: hidden;
         }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(180deg, #667eea, #764ba2);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .stat-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            margin-right: 22px;
+            flex-shrink: 0;
+        }
+
+        .stat-icon.users {
+            background: linear-gradient(135deg, #667eea 0%, #9666c7 100%);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .stat-icon.detections {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            box-shadow: 0 5px 15px rgba(245, 87, 108, 0.3);
+        }
+
+        .stat-content {
+            flex: 1;
+        }
+
+        .stat-content r3 {
+            color: #7f8c8d;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .stat-content .stat-number {
+            color: #2c3e50;
+            font-size: 36px;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        /* Table Section */
+        .tables-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(550px, 1fr));
+            gap: 25px;
+        }
+
+        .table-card {
+            background: white;
+            padding: 28px;
+            border-radius: 15px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+        }
+
+        .table-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .table-header h2 {
+            color: #2c3e50;
+            font-size: 20px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+
+        .table-header h2 .icon {
+            margin-right: 10px;
+            font-size: 24px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: #f8f9fa;
+        }
+
+        th {
+            padding: 14px 12px;
+            text-align: left;
+            font-size: 12px;
+            font-weight: 700;
+            color: #7f8c8d;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: 16px 12px;
+            border-bottom: 1px solid #f0f0f0;
+            color: #2c3e50;
+            font-size: 14px;
+        }
+
+        tbody tr {
+            transition: background 0.2s ease;
+        }
+
+        tbody tr:hover {
+            background: #f8f9fa;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            display: inline-block;
+        }
+
+        .badge.admin {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            box-shadow: 0 2px 8px rgba(76, 175, 80, 0.3);
+        }
+
+        .badge.user {
+            background: linear-gradient(135deg, #2196f3, #1976d2);
+            color: white;
+            box-shadow: 0 2px 8px rgba(33, 150, 243, 0.3);
+        }
+
+        .badge.joy { 
+            background: #fff9c4; 
+            color: #f57f17;
+            border: 1px solid #f9a825;
+        }
+        
+        .badge.sadness { 
+            background: #e1f5fe; 
+            color: #0277bd;
+            border: 1px solid #0288d1;
+        }
+        
+        .badge.anger { 
+            background: #ffebee; 
+            color: #c62828;
+            border: 1px solid #d32f2f;
+        }
+        
+        .badge.fear { 
+            background: #f3e5f5; 
+            color: #6a1b9a;
+            border: 1px solid #7b1fa2;
+        }
+        
+        .badge.love { 
+            background: #fce4ec; 
+            color: #c2185b;
+            border: 1px solid #d81b60;
+        }
+
+        .no-data {
+            text-align: center;
+            padding: 50px 20px;
+            color: #95a5a6;
+            font-style: italic;
+            font-size: 15px;
+        }
+
+        .no-data-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+            opacity: 0.5;
+        }
+
+        
     </style>
 </head>
 
@@ -75,7 +278,7 @@
         <!-- Page Header -->
         <div class="page-header">
             <h1>Selamat Datang, {{ user.username }}!</h1>
-            <p>Role: {{ user.role|title }} | Dashboard Admin Emosense - Sistem Deteksi Emosi</p>
+            <p>Role : {{ user.role|title }} | Dashboard Admin Emosense - Sistem Deteksi Emosi</p>
         </div>
 
         <!-- Statistics Cards -->
@@ -83,7 +286,7 @@
             <div class="stat-card">
                 <div class="stat-icon users">👥</div>
                 <div class="stat-content">
-                    <h3>Total Akun Terdaftar</h3>
+                    <r3>Total Akun Terdaftar</r3>
                     <div class="stat-number">{{ total_users }}</div>
                 </div>
             </div>
@@ -91,10 +294,97 @@
             <div class="stat-card">
                 <div class="stat-icon detections">🎭</div>
                 <div class="stat-content">
-                    <h3>Total Deteksi Emosi</h3>
+                    <r3>Total Deteksi Emosi</r3>
                     <div class="stat-number">{{ total_cek_emosi }}</div>
                 </div>
             </div>
         </div>
+
+        <!-- Tables Section -->
+        <div class="tables-section">
+            <!-- Recent Users Table -->
+            <div class="table-card">
+                <div class="table-header">
+                    <h2>
+                        <span class="icon">👥</span>
+                        User Terbaru (5 Terakhir)
+                    </h2>
+                </div>
+                
+                <div class="table-wrapper">
+                    {% if recent_users %}
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Username</th>
+                                <th>Email</th>
+                                <th>Role</th>
+                                <th>Terdaftar</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for user_item in recent_users %}
+                            <tr>
+                                <td><strong>{{ user_item.username }}</strong></td>
+                                <td>{{ user_item.email }}</td>
+                                <td>
+                                    <span class="badge {{ user_item.role }}">{{ user_item.role }}</span>
+                                </td>
+                                <td>{{ user_item.date_joined|date:"d M Y" }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                    {% else %}
+                    <div class="no-data">
+                        <div class="no-data-icon">👤</div>
+                        <p>Belum ada data user terdaftar</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Recent Detections Table -->
+            <div class="table-card">
+                <div class="table-header">
+                    <h2>
+                        <span class="icon">🎭</span>
+                        Deteksi Emosi Terbaru (5 Terakhir)
+                    </h2>
+                </div>
+                
+                <div class="table-wrapper">
+                    {% if recent_cek_emosi %}
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>User</th>
+                                <th>Emosi</th>
+                                <th>Komentar</th>
+                                <th>Tanggal</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for cek in recent_cek_emosi %}
+                            <tr>
+                                <td><strong>{{ cek.user.username }}</strong></td>
+                                <td>
+                                    <span class="badge {{ cek.hasil_deteksi }}">{{ cek.hasil_deteksi }}</span>
+                                </td>
+                                <td>{{ cek.jumlah_comment }} komentar</td>
+                                <td>{{ cek.tanggal|date:"d M Y H:i" }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                    {% else %}
+                    <div class="no-data">
+                        <div class="no-data-icon">🎭</div>
+                        <p>Belum ada data deteksi emosi</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
 </body>
 </html>
