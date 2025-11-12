@@ -12,7 +12,7 @@ import json
 import csv
 
 @login_required
-def history_list(request):
+def history_list(request): 
     # Filter berdasarkan role
     if request.user.role == 'admin':
         emotions = CekEmosi.objects.all()
