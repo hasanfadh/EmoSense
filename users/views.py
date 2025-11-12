@@ -29,3 +29,28 @@ def login_view(request):
 def logout_view(request):
     logout(request)
     return redirect('users:login')
+
+
+
+def register_api(request):
+    if request.method == 'POST':
+        data = request.POST
+        id_user = data.get('id_user')
+        username = data.get('username')
+        email = data.get('email')
+        password = data.get('password')
+
+        if User.objects.filter(username=username).exists():
+            return JsonResponse({'status': 'error', 'message': 'Username sudah digunakan.'}, status=400)
+        if User.objects.filter(email=email).exists():
+            return JsonResponse({'status': 'error', 'message': 'Email sudah terdaftar.'}, status=400)
+
+        user = User.objects.create(
+            id_user=id_user,
+            username=username,
+            email=email,
+            password=make_password(password),
+            role='user',
+        )
+        return JsonResponse({'status': 'success', 'message': 'Registrasi berhasil!'})
+    return JsonResponse({'status': 'error', 'message': 'Metode tidak diizinkan.'}, status=405)
