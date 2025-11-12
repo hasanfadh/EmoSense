@@ -268,6 +268,69 @@
             opacity: 0.5;
         }
 
+        /* Toast Notification */
+        #toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            z-index: 9999;
+        }
+
+        .toast {
+            padding: 16px 24px;
+            border-radius: 10px;
+            color: white;
+            font-weight: 600;
+            min-width: 250px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+            opacity: 0;
+            transform: translateX(400px);
+            animation: slideInRight 0.4s forwards;
+            display: flex;
+            align-items: center;
+        }
+
+        .toast::before {
+            content: '';
+            margin-right: 12px;
+            font-size: 20px;
+        }
+
+        .toast.success { 
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+        }
+        .toast.success::before { content: '✓'; }
+
+        .toast.warning { 
+            background: linear-gradient(135deg, #ff9800, #f57c00);
+        }
+        .toast.warning::before { content: '⚠'; }
+
+        .toast.error { 
+            background: linear-gradient(135deg, #f44336, #d32f2f);
+        }
+        .toast.error::before { content: '✕'; }
+
+        .toast.info { 
+            background: linear-gradient(135deg, #2196f3, #1976d2);
+        }
+        .toast.info::before { content: 'ℹ'; }
+
+        @keyframes slideInRight {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .toast.hide {
+            opacity: 0;
+            transform: translateX(400px);
+        }
+
         
     </style>
 </head>
@@ -386,5 +449,26 @@
                 </div>
             </div>
 
+    <!-- Toast Notifications -->
+    <div id="toast-container">
+        {% if messages %}
+        {% for message in messages %}
+            <div class="toast {{ message.tags }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+        {% endif %}
+    </div>
+
+    <script>
+        // Auto-hide toast notifications after 4 seconds
+        const toasts = document.querySelectorAll('.toast');
+        toasts.forEach(toast => {
+            setTimeout(() => {
+                toast.classList.add('hide');
+                setTimeout(() => toast.remove(), 400);
+            }, 4000);
+        });
+    </script>
 </body>
 </html>
