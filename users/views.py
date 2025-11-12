@@ -25,3 +25,7 @@ def login_view(request):
             messages.error(request, 'Username atau password salah.')
 
     return render(request, 'users/login.html')
+
+def logout_view(request):
+    logout(request)
+    return redirect('users:login')
