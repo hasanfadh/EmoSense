@@ -21,6 +21,7 @@ def dashboard_home(request):
         'total_users': total_users,
         'total_cek_emosi': total_cek_emosi,
         'recent_users': recent_users,
+        'recent_cek_emosi': recent_cek_emosi,
     }
 
     return render(request, 'dashboard/home.html', context)
