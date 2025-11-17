@@ -126,4 +126,40 @@ def history_delete(request, id_cek):
         'message': 'Method tidak valid'
     }, status=400)
 
+
+@login_required
+def history_export(request):
+    """
+    Export riwayat ke CSV
+    """
+    # Filter berdasarkan role
+    if request.user.role == 'admin':
+        emotions = CekEmosi.objects.all()
+    else:
+        emotions = CekEmosi.objects.filter(user=request.user)
+    
+    # Create CSV
+    response = HttpResponse(content_type='text/csv')
+    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    response['Content-Disposition'] = f'attachment; filename="history_emosi_{timestamp}.csv"'
+    
+    writer = csv.writer(response)
+    writer.writerow([
+        'ID', 'Username', 'Tanggal', 'Emosi', 
+        'Confidence', 'Link YouTube', 'Jumlah Komentar'
+    ])
+    
+    for emotion in emotions:
+        writer.writerow([
+            emotion.id_cek,
+            emotion.user.username,
+            emotion.tanggal.strftime('%Y-%m-%d %H:%M:%S'),
+            emotion.hasil_deteksi,
+            f"{emotion.confidence_score:.2f}%",
+            emotion.link_yt or '-',
+            emotion.jumlah_comment,
+        ])
+    
+    return response
+
     
