@@ -74,4 +74,28 @@ def history_list(request):
     return render(request, 'history/history.html', context)
 
 
+@login_required
+@login_required
+def history_detail(request, id_cek):
+    """Detail hasil deteksi emosi - return JSON"""
+    emotion = get_object_or_404(CekEmosi, id_cek=id_cek)
+    
+    # Check permission
+    if request.user.role != 'admin' and emotion.user != request.user:
+        return JsonResponse({
+            'error': 'Tidak memiliki akses'
+        }, status=403)
+    
+    data = {
+        'id_cek': emotion.id_cek,
+        'hasil_deteksi': emotion.hasil_deteksi,
+        'detail_hasil': emotion.detail_hasil,  # sudah JSON string
+        'confidence_score': emotion.confidence_score,
+        'tanggal': emotion.tanggal.isoformat(),
+        'link_yt': emotion.link_yt,
+        'jumlah_comment': emotion.jumlah_comment,
+        'input_text': emotion.input_text,
+    }
+    
+    return JsonResponse(data)
     
