@@ -1,3 +1,56 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
+from django.contrib.auth import authenticate, login, logout
+from django.contrib.auth.decorators import login_required
+from django.contrib import messages
+from django.contrib.auth.hashers import make_password
+from .models import User
+from django.http import JsonResponse
 
-# Create your views here.
+def login_view(request):
+    if request.method == 'POST':
+        username = request.POST['username']
+        password = request.POST['password']
+        user = authenticate(request, username=username, password=password)
+
+        if user:
+            login(request, user)
+            # Cek role user
+            if user.role == 'admin':
+                messages.success(request, f'Selamat datang kembali, {user.username} (Admin)')
+                return render(request, 'dashboard/home.html')
+            else:
+                messages.success(request, f'Selamat datang kembali, {user.username}')
+                return render(request, 'emotion/cek_emosi.html')
+        else:
+            messages.error(request, 'Username atau password salah.')
+
+    return render(request, 'users/login.html')
+
+def logout_view(request):
+    logout(request)
+    return redirect('users:login')
+
+
+
+def register_api(request):
+    if request.method == 'POST':
+        data = request.POST
+        id_user = data.get('id_user')
+        username = data.get('username')
+        email = data.get('email')
+        password = data.get('password')
+
+        if User.objects.filter(username=username).exists():
+            return JsonResponse({'status': 'error', 'message': 'Username sudah digunakan.'}, status=400)
+        if User.objects.filter(email=email).exists():
+            return JsonResponse({'status': 'error', 'message': 'Email sudah terdaftar.'}, status=400)
+
+        user = User.objects.create(
+            id_user=id_user,
+            username=username,
+            email=email,
+            password=make_password(password),
+            role='user',
+        )
+        return JsonResponse({'status': 'success', 'message': 'Registrasi berhasil!'})
+    return JsonResponse({'status': 'error', 'message': 'Metode tidak diizinkan.'}, status=405)
