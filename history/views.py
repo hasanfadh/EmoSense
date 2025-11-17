@@ -34,7 +34,7 @@ def history_list(request):
             Q(link_yt__icontains=search_query) |
             Q(input_text__icontains=search_query)
         )
-        
+
     # Filter by emotion
     emotion_filter = request.GET.get('emotion', '')
     if emotion_filter:
@@ -47,3 +47,9 @@ def history_list(request):
         emotions = emotions.filter(tanggal__gte=date_from)
     if date_to:
         emotions = emotions.filter(tanggal__lte=date_to)
+        
+    # Pagination
+    paginator = Paginator(emotions, 10)
+    page_number = request.GET.get('page')
+    page_obj = paginator.get_page(page_number)
+    
