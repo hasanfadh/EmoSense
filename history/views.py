@@ -47,9 +47,31 @@ def history_list(request):
         emotions = emotions.filter(tanggal__gte=date_from)
     if date_to:
         emotions = emotions.filter(tanggal__lte=date_to)
-        
+
     # Pagination
     paginator = Paginator(emotions, 10)
     page_number = request.GET.get('page')
     page_obj = paginator.get_page(page_number)
+
+    # Statistics
+    stats = {
+        'total': emotions.count(),
+        'senang': emotions.filter(hasil_deteksi='Senang').count(),
+        'sedih': emotions.filter(hasil_deteksi='Sedih').count(),
+        'marah': emotions.filter(hasil_deteksi='Marah').count(),
+        'takut': emotions.filter(hasil_deteksi='Takut').count(),
+    }
+    
+    context = {
+        'page_obj': page_obj,
+        'stats': stats,
+        'search_query': search_query,
+        'emotion_filter': emotion_filter,
+        'date_from': date_from,
+        'date_to': date_to,
+    }
+    
+    return render(request, 'history/history.html', context)
+
+
     
