@@ -161,5 +161,45 @@ def history_export(request):
         ])
     
     return response
-
+@login_required
+def history_stats_api(request):
+    """
+    API untuk mendapatkan statistik emosi (untuk chart)
+    """
+    # Filter berdasarkan role
+    if request.user.role == 'admin':
+        emotions = CekEmosi.objects.all()
+    else:
+        emotions = CekEmosi.objects.filter(user=request.user)
+    
+    # Get date range (default: 7 hari terakhir)
+    days = int(request.GET.get('days', 7))
+    start_date = datetime.now() - timedelta(days=days)
+    emotions = emotions.filter(tanggal__gte=start_date)
+    
+    # Aggregate by emotion
+    emotion_counts = emotions.values('hasil_deteksi').annotate(
+        count=Count('id_cek')
+    )
+    
+    # Aggregate by date
+    from django.db.models.functions import TruncDate
+    date_counts = emotions.annotate(
+        date=TruncDate('tanggal')
+    ).values('date').annotate(
+        count=Count('id_cek')
+    ).order_by('date')
+    
+    data = {
+        'emotion_distribution': list(emotion_counts),
+        'timeline': [
+            {
+                'date': item['date'].strftime('%Y-%m-%d'),
+                'count': item['count']
+            } for item in date_counts
+        ],
+        'total': emotions.count(),
+    }
+    
+    return JsonResponse(data)
     
