@@ -98,4 +98,32 @@ def history_detail(request, id_cek):
     }
     
     return JsonResponse(data)
+
+
+@login_required
+def history_delete(request, id_cek):
+    """
+    Hapus riwayat deteksi emosi
+    """
+    emotion = get_object_or_404(CekEmosi, id_cek=id_cek)
+    
+    # Check permission
+    if request.user.role != 'admin' and emotion.user != request.user:
+        return JsonResponse({
+            'success': False, 
+            'message': 'Tidak memiliki akses'
+        }, status=403)
+    
+    if request.method == 'POST':
+        emotion.delete()
+        return JsonResponse({
+            'success': True, 
+            'message': 'Data berhasil dihapus'
+        })
+    
+    return JsonResponse({
+        'success': False, 
+        'message': 'Method tidak valid'
+    }, status=400)
+
     
