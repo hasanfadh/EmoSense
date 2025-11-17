@@ -34,3 +34,16 @@ def history_list(request):
             Q(link_yt__icontains=search_query) |
             Q(input_text__icontains=search_query)
         )
+        
+    # Filter by emotion
+    emotion_filter = request.GET.get('emotion', '')
+    if emotion_filter:
+        emotions = emotions.filter(hasil_deteksi=emotion_filter)
+    
+    # Filter by date range
+    date_from = request.GET.get('date_from', '')
+    date_to = request.GET.get('date_to', '')
+    if date_from:
+        emotions = emotions.filter(tanggal__gte=date_from)
+    if date_to:
+        emotions = emotions.filter(tanggal__lte=date_to)
