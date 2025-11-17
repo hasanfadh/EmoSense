@@ -11,10 +11,26 @@ from datetime import datetime, timedelta
 import json
 import csv
 
+
 @login_required
-def history_list(request): 
+def history_list(request):
+    """
+    Tampilkan riwayat deteksi emosi
+    - User biasa: hanya lihat riwayat sendiri
+    - Admin: lihat semua riwayat
+    """
     # Filter berdasarkan role
     if request.user.role == 'admin':
         emotions = CekEmosi.objects.all()
     else:
         emotions = CekEmosi.objects.filter(user=request.user)
+    
+    # Search functionality
+    search_query = request.GET.get('search', '')
+    if search_query:
+        emotions = emotions.filter(
+            Q(id_cek__icontains=search_query) |
+            Q(hasil_deteksi__icontains=search_query) |
+            Q(link_yt__icontains=search_query) |
+            Q(input_text__icontains=search_query)
+        )
