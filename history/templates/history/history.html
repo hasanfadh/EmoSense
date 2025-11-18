@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riwayat Deteksi Emosi</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #63919D;
+            min-height: 100vh;
+            padding: 20px 0;
+        }
+        
+        .container {
+            max-width: 1400px;
+        }
+        
+        .card {
+            border: none;
+            border-radius: 15px;
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-3px);
+        }
+        
+        .dropdown-toggle {
+            border-radius: 25px;
+            padding: 8px 20px;
+            font-weight: 600;
+            border: 2px solid white;
+        }
+
+        .dropdown-toggle:hover {
+            background-color: rgba(255,255,255,0.1);
+        }
+
+        .dropdown-menu {
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            border: none;
+            margin-top: 0.5rem;
+        }
+
+        .dropdown-item {
+            padding: 0.7rem 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .dropdown-item:hover {
+            background-color: #f8f9fa;
+            transform: translateX(5px);
+        }
+        
+        .display-4 {
+            font-weight: 700;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .lead {
+            color: rgba(255,255,255,0.9);
+        }
+        
+        .history-card {
+            border-left: 5px solid #667eea;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .history-card:hover {
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            border-left-color: #764ba2;
+        }
+        
+        .emotion-badge {
+            font-size: 0.9rem;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-weight: 600;
+        }
+        
+        .emotion-senang {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+        }
+        
+        .emotion-sedih {
+            background: linear-gradient(135deg, #17a2b8 0%, #20c997 100%);
+            color: white;
+        }
+        
+        .emotion-marah {
+            background: linear-gradient(135deg, #dc3545 0%, #e83e8c 100%);
+            color: white;
+        }
+        
+        .emotion-takut {
+            background: linear-gradient(135deg, #ffc107 0%, #fd7e14 100%);
+            color: white;
+        }
+        
+        .btn-primary {
+            background: #63919D;
+            border: none;
+            border-radius: 10px;
+            padding: 10px 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-danger {
+            border-radius: 10px;
+            padding: 8px 20px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-danger:hover {
+            transform: scale(1.05);
+        }
+        
+        .search-box {
+            border-radius: 25px;
+            border: 2px solid #e0e0e0;
+            padding: 12px 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .search-box:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.25rem rgba(102, 126, 234, 0.25);
+        }
+        
+        .filter-btn {
+            border-radius: 20px;
+            padding: 0.5rem 1.2rem;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+        
+        .filter-btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .filter-btn.active {
+            border-color: #667eea;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+        
+        .stats-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        .stats-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+        
+        .empty-state {
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+        
+        .empty-state i {
+            font-size: 5rem;
+            color: #ccc;
+        }
+        
+        .pagination {
+            margin-top: 2rem;
+        }
+        
+        .pagination .page-link {
+            border-radius: 10px;
+            margin: 0 5px;
+            border: none;
+            color: #667eea;
+        }
+        
+        .pagination .page-link:hover {
+            background-color: #667eea;
+            color: white;
+        }
+        
+        .pagination .page-item.active .page-link {
+            background-color: #667eea;
+            border-color: #667eea;
+        }
+        
+        .modal-content {
+            border-radius: 15px;
+        }
+        
+        .modal-header {
+            border-radius: 15px 15px 0 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .detail-row {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+        
+        .youtube-link {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .youtube-link:hover {
+            text-decoration: underline;
+        }
+        
+        .confidence-bar {
+            height: 25px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body>
+    <div class="container py-5">
+        <!-- Header -->
+        <div class="text-center mb-5">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <a href="/" class="btn btn-outline-light">
+                    <i class="bi bi-arrow-left"></i> Kembali
+                </a>
+                <h1 class="display-4 flex-grow-1">Riwayat Deteksi</h1>
+                {% if user.is_authenticated %}
+                <div class="dropdown">
+                    <button class="btn btn-outline-light dropdown-toggle" type="button" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="bi bi-person-circle"></i> {{ user.username }}
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+                        <li><a class="dropdown-item" href="/">
+                            <i class="bi bi-house"></i> Beranda
+                        </a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item text-danger" href="{% url 'users:logout' %}">
+                            <i class="bi bi-box-arrow-right"></i> Logout
+                        </a></li>
+                    </ul>
+                </div>
+                {% endif %}
+            </div>
+            <p class="lead">Lihat semua hasil analisis emosi Anda</p>
+        </div>
+
+        <!-- Statistics Cards -->
+        <div class="row mb-4">
+            <div class="col-md-3 mb-3">
+                <div class="stats-card">
+                    <i class="bi bi-list-check" style="font-size: 2rem;"></i>
+                    <div class="stats-number">{{ stats.total }}</div>
+                    <div>Total Analisis</div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="stats-card" style="background: linear-gradient(135deg, #28a745 0%, #20c997 100%);">
+                    <i class="bi bi-emoji-smile" style="font-size: 2rem;"></i>
+                    <div class="stats-number">{{ stats.senang }}</div>
+                    <div>Senang</div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="stats-card" style="background: linear-gradient(135deg, #17a2b8 0%, #20c997 100%);">
+                    <i class="bi bi-emoji-frown" style="font-size: 2rem;"></i>
+                    <div class="stats-number">{{ stats.sedih }}</div>
+                    <div>Sedih</div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="stats-card" style="background: linear-gradient(135deg, #dc3545 0%, #e83e8c 100%);">
+                    <i class="bi bi-emoji-angry" style="font-size: 2rem;"></i>
+                    <div class="stats-number">{{ stats.marah }}</div>
+                    <div>Marah</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Search and Filter Section -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-body">
+                <form method="GET" action="{% url 'history:history' %}">
+                    <div class="row align-items-center">
+                        <div class="col-md-6 mb-3 mb-md-0">
+                            <input type="text" name="search" class="form-control search-box" placeholder="🔍 Cari berdasarkan ID, hasil, atau link..." value="{{ search_query }}">
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-flex gap-2 flex-wrap justify-content-md-end">
+                                <a href="{% url 'history:history' %}" class="btn btn-sm btn-outline-secondary filter-btn {% if not emotion_filter %}active{% endif %}">
+                                    <i class="bi bi-list"></i> Semua
+                                </a>
+                                <a href="?emotion=Senang" class="btn btn-sm btn-outline-success filter-btn {% if emotion_filter == 'Senang' %}active{% endif %}">
+                                    😊 Senang
+                                </a>
+                                <a href="?emotion=Sedih" class="btn btn-sm btn-outline-info filter-btn {% if emotion_filter == 'Sedih' %}active{% endif %}">
+                                    😢 Sedih
+                                </a>
+                                <a href="?emotion=Marah" class="btn btn-sm btn-outline-danger filter-btn {% if emotion_filter == 'Marah' %}active{% endif %}">
+                                    😠 Marah
+                                </a>
+                                <a href="?emotion=Takut" class="btn btn-sm btn-outline-warning filter-btn {% if emotion_filter == 'Takut' %}active{% endif %}">
+                                    😨 Takut
+                                </a>
+                                <button type="submit" class="btn btn-sm btn-primary">
+                                    <i class="bi bi-search"></i> Cari
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- History List -->
+        <div id="historyContainer">
+            {% if page_obj %}
+                {% for item in page_obj %}
+                <div class="card shadow-sm mb-3 history-card" data-emotion="{{ item.hasil_deteksi }}" data-id="{{ item.id_cek }}" onclick="showDetail('{{ item.id_cek }}')">
+                    <div class="card-body">
+                        <div class="row align-items-center">
+                            <div class="col-md-1 text-center">
+                                <div style="font-size: 2.5rem;">
+                                    {% if item.hasil_deteksi == 'Senang' %}😊
+                                    {% elif item.hasil_deteksi == 'Sedih' %}😢
+                                    {% elif item.hasil_deteksi == 'Marah' %}😠
+                                    {% elif item.hasil_deteksi == 'Takut' %}😨
+                                    {% endif %}
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="d-flex align-items-center mb-2">
+                                    <span class="emotion-badge emotion-{{ item.hasil_deteksi|lower }} me-3">
+                                        {{ item.hasil_deteksi }}
+                                    </span>
+                                    <span class="badge bg-secondary">
+                                        <i class="bi bi-graph-up"></i> {{ item.confidence_score|floatformat:1 }}%
+                                    </span>
+                                </div>
+                                <p class="mb-1 text-muted">
+                                    <i class="bi bi-hash"></i> <strong>{{ item.id_cek }}</strong>
+                                </p>
+                                {% if item.link_yt %}
+                                <p class="mb-1">
+                                    <i class="bi bi-youtube text-danger"></i> 
+                                    <small>{{ item.jumlah_comment }} komentar dianalisis</small>
+                                </p>
+                                {% endif %}
+                                {% if item.input_text %}
+                                <p class="mb-0 text-truncate" style="max-width: 500px;">
+                                    <i class="bi bi-chat-left-text"></i> 
+                                    <small>{{ item.input_text }}</small>
+                                </p>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-3 text-end">
+                                <p class="mb-1">
+                                    <i class="bi bi-calendar3"></i>
+                                    <small>{{ item.tanggal|date:"d M Y" }}</small>
+                                </p>
+                                <p class="mb-0">
+                                    <i class="bi bi-clock"></i>
+                                    <small>{{ item.tanggal|date:"H:i" }}</small>
+                                </p>
+                                <button class="btn btn-sm btn-danger mt-2" onclick="deleteItem(event, '{{ item.id_cek }}')">
+                                    <i class="bi bi-trash"></i> Hapus
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="empty-state">
+                    <i class="bi bi-inbox"></i>
+                    <h3 class="mt-3 text-white">Belum Ada Riwayat</h3>
+                    <p class="text-white-50">Mulai analisis emosi untuk melihat riwayat di sini</p>
+                </div>
+            {% endif %}
+        </div>
+
+        <!-- Pagination -->
+        {% if page_obj.has_other_pages %}
+        <nav aria-label="Page navigation">
+            <ul class="pagination justify-content-center">
+                {% if page_obj.has_previous %}
+                <li class="page-item">
+                    <a class="page-link" href="?page=1{% if search_query %}&search={{ search_query }}{% endif %}{% if emotion_filter %}&emotion={{ emotion_filter }}{% endif %}">
+                        <i class="bi bi-chevron-double-left"></i>
+                    </a>
+                </li>
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.previous_page_number }}{% if search_query %}&search={{ search_query }}{% endif %}{% if emotion_filter %}&emotion={{ emotion_filter }}{% endif %}">
+                        <i class="bi bi-chevron-left"></i>
+                    </a>
+                </li>
+                {% endif %}
+                
+                {% for num in page_obj.paginator.page_range %}
+                    {% if page_obj.number == num %}
+                    <li class="page-item active"><a class="page-link" href="#">{{ num }}</a></li>
+                    {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+                    <li class="page-item"><a class="page-link" href="?page={{ num }}{% if search_query %}&search={{ search_query }}{% endif %}{% if emotion_filter %}&emotion={{ emotion_filter }}{% endif %}">{{ num }}</a></li>
+                    {% endif %}
+                {% endfor %}
+                
+                {% if page_obj.has_next %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.next_page_number }}{% if search_query %}&search={{ search_query }}{% endif %}{% if emotion_filter %}&emotion={{ emotion_filter }}{% endif %}">
+                        <i class="bi bi-chevron-right"></i>
+                    </a>
+                </li>
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.paginator.num_pages }}{% if search_query %}&search={{ search_query }}{% endif %}{% if emotion_filter %}&emotion={{ emotion_filter }}{% endif %}">
+                        <i class="bi bi-chevron-double-right"></i>
+                    </a>
+                </li>
+                {% endif %}
+            </ul>
+        </nav>
+        {% endif %}
+    </div>
+
+    <!-- Detail Modal -->
+    <div class="modal fade" id="detailModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="bi bi-info-circle"></i> Detail Analisis
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="detailContent">
+                    <!-- Content will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Show detail modal
+        function showDetail(id) {
+            fetch(`{% url 'history:detail' '00000' %}`.replace('00000', id))
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok');
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    const emotionIcons = {
+                        'Senang': '😊',
+                        'Sedih': '😢',
+                        'Marah': '😠',
+                        'Takut': '😨'
+                    };
+                    
+                    let detailScores = '';
+                    const scores = typeof data.detail_hasil === 'string' 
+                        ? JSON.parse(data.detail_hasil) 
+                        : data.detail_hasil;
+                    
+                    for (const [emotion, score] of Object.entries(scores)) {
+                        const percentage = score.toFixed(1);
+                        const colorClass = getProgressBarClass(emotion);
+                        detailScores += `
+                            <div class="detail-row">
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span><strong>${emotion}</strong></span>
+                                    <span class="badge bg-secondary">${percentage}%</span>
+                                </div>
+                                <div class="progress confidence-bar">
+                                    <div class="progress-bar ${colorClass}" style="width: ${percentage}%"></div>
+                                </div>
+                            </div>
+                        `;
+                    }
+                    
+                    let content = `
+                        <div class="text-center mb-4">
+                            <div style="font-size: 4rem;">${emotionIcons[data.hasil_deteksi]}</div>
+                            <h3 class="mt-2">${data.hasil_deteksi}</h3>
+                            <p class="text-muted">ID: ${data.id_cek}</p>
+                        </div>
+                        
+                        <div class="detail-row">
+                            <strong>Tanggal:</strong>
+                            <span class="float-end">${new Date(data.tanggal).toLocaleString('id-ID')}</span>
+                        </div>
+                        
+                        <div class="detail-row">
+                            <strong>Confidence Score:</strong>
+                            <span class="float-end badge bg-primary">${data.confidence_score.toFixed(1)}%</span>
+                        </div>
+                        
+                        ${data.link_yt ? `
+                        <div class="detail-row">
+                            <strong>Link YouTube:</strong>
+                            <div class="mt-2">
+                                <a href="${data.link_yt}" target="_blank" class="youtube-link">
+                                    <i class="bi bi-youtube"></i> Buka Video
+                                </a>
+                            </div>
+                        </div>
+                        <div class="detail-row">
+                            <strong>Jumlah Komentar:</strong>
+                            <span class="float-end">${data.jumlah_comment}</span>
+                        </div>
+                        ` : ''}
+                        
+                        ${data.input_text ? `
+                        <div class="detail-row">
+                            <strong>Teks Input:</strong>
+                            <div class="mt-2 p-3 bg-light rounded">${data.input_text}</div>
+                        </div>
+                        ` : ''}
+                        
+                        <div class="mt-4">
+                            <h5 class="mb-3">Detail Skor Semua Emosi:</h5>
+                            ${detailScores}
+                        </div>
+                    `;
+                    
+                    document.getElementById('detailContent').innerHTML = content;
+                    new bootstrap.Modal(document.getElementById('detailModal')).show();
+                })
+                .catch(error => {
+                    alert('Gagal memuat detail: ' + error);
+                });
+        }
+
+        // Delete item
+        function deleteItem(event, id) {
+            event.stopPropagation();
+            
+            if (confirm('Yakin ingin menghapus riwayat ini?')) {
+                fetch(`{% url 'history:delete' '00000' %}`.replace('00000', id), {
+                    method: 'POST',
+                    headers: {
+                        'X-CSRFToken': getCookie('csrftoken')
+                    }
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        location.reload();
+                    } else {
+                        alert('Gagal menghapus: ' + (data.message || data.error));
+                    }
+                })
+                .catch(error => {
+                    alert('Terjadi kesalahan: ' + error);
+                });
+            }
+        }
+
+        function getProgressBarClass(emotion) {
+            const classes = {
+                'Senang': 'bg-success',
+                'Sedih': 'bg-info',
+                'Marah': 'bg-danger',
+                'Takut': 'bg-warning'
+            };
+            return classes[emotion] || 'bg-secondary';
+        }
+
+        function getCookie(name) {
+            let cookieValue = null;
+            if (document.cookie && document.cookie !== '') {
+                const cookies = document.cookie.split(';');
+                for (let i = 0; i < cookies.length; i++) {
+                    const cookie = cookies[i].trim();
+                    if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                        break;
+                    }
+                }
+            }
+            return cookieValue;
+        }
+    </script>
+</body>
+</html>
