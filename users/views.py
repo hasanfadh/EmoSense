@@ -52,7 +52,21 @@ def register_view(request):
 
         if User.objects.filter(email=email).exists():
             messages.error(request, 'Email sudah terdaftar.')
-            return render(request, 'users/register.html')   
+            return render(request, 'users/register.html') 
+            
+         # Simpan user baru (default role = user)
+        try:
+            user = User.objects.create(
+                username=username,
+                email=email,
+                password=make_password(password),  # pastikan password di-hash
+                role='user',
+            )
+            messages.success(request, 'Registrasi berhasil! Silakan login.')
+            return redirect('users:login')
+        except Exception as e:
+            messages.error(request, f'Terjadi kesalahan: {e}')
+            return render(request, 'users/register.html')  
 
 
 
