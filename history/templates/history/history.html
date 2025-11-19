@@ -302,6 +302,18 @@
             text-transform: uppercase;
             letter-spacing: 0.5px;
         }
+
+        .stats-card-compact,
+        .stats-card-large {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .stats-card-compact:hover,
+        .stats-card-large:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
         
         .icon-senang {
             color: #28a745;
