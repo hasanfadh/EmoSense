@@ -12,14 +12,26 @@
     
     <style>
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: #63919D;
+        min-height: 100vh;
+        padding: 20px;
+        }
+
+        .header-section {
             background: #63919D;
-            min-height: 100vh;
-            padding: 20px 0;
+            padding: 40px 0 30px 0;
+            margin-bottom: 30px;
+        }
+
+        .content-section {
+            background: #f8f8f8;
+            padding: 20px 0 10px 0;
+            border-radius: 15px;
         }
         
         .container {
-            max-width: 1400px;
+            max-width: 1200px;
         }
         
         .card {
@@ -37,10 +49,14 @@
             padding: 8px 20px;
             font-weight: 600;
             border: 2px solid white;
+            color: white;
+            background: transparent;
         }
 
         .dropdown-toggle:hover {
-            background-color: rgba(255,255,255,0.1);
+            background-color: white;
+            color: #63919D;
+            border-color: white;
         }
 
         .dropdown-menu {
@@ -63,22 +79,27 @@
         .display-4 {
             font-weight: 700;
             color: white;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+
         }
-        
+
         .lead {
-            color: rgba(255,255,255,0.9);
+            color: white;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+
         }
         
         .history-card {
-            border-left: 5px solid #667eea;
+            border-left: 5px solid #63919D;
             transition: all 0.3s ease;
             cursor: pointer;
+            background: #f8f9fa;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
         }
         
         .history-card:hover {
-            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
-            border-left-color: #764ba2;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            border-left-color: #4a6e77;
         }
         
         .emotion-badge {
@@ -119,7 +140,7 @@
         
         .btn-primary:hover {
             transform: scale(1.05);
-            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+            box-shadow: 0 5px 15px rgba(217, 218, 219, 0.4);
         }
         
         .btn-danger {
@@ -141,8 +162,8 @@
         }
         
         .search-box:focus {
-            border-color: #667eea;
-            box-shadow: 0 0 0 0.25rem rgba(102, 126, 234, 0.25);
+            border-color: #63919D;
+            box-shadow: 0 0 0 0.25rem rgba(99, 145, 157, 0.25);
         }
         
         .filter-btn {
@@ -158,21 +179,148 @@
         }
         
         .filter-btn.active {
-            border-color: #667eea;
-            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+            box-shadow: 0 4px 12px rgba(99, 145, 157, 0.3);
         }
-        
-        .stats-card {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+
+        .btn-outline-secondary.filter-btn.active {
+            border-color: #6c757d;
+            background-color: #6c757d;
             color: white;
-            border-radius: 15px;
-            padding: 1.5rem;
-            text-align: center;
+        }
+
+        .btn-outline-success.filter-btn.active {
+            border-color: #28a745;
+            background-color: #28a745;
+            color: white;
+        }
+
+        .btn-outline-info.filter-btn.active {
+            border-color: #17a2b8;
+            background-color: #17a2b8;
+            color: white;
+        }
+
+        .btn-outline-danger.filter-btn.active {
+            border-color: #dc3545;
+            background-color: #dc3545;
+            color: white;
+        }
+
+        .btn-outline-warning.filter-btn.active {
+            border-color: #ffc107;
+            background-color: #ffc107;
+            color: white;
         }
         
-        .stats-number {
-            font-size: 2.5rem;
+        .stats-card-compact {
+            background: white;
+            color: #333;
+            border-radius: 10px;
+            padding: 1rem 1.5rem;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border-left: 5px solid;
+        }
+
+        .stats-card-compact.senang-border {
+            border-left-color: #28a745;
+        }
+
+        .stats-card-compact.sedih-border {
+            border-left-color: #17a2b8;
+        }
+
+        .stats-card-compact.marah-border {
+            border-left-color: #dc3545;
+        }
+
+        .stats-card-compact.takut-border {
+            border-left-color: #ffc107;
+        }
+
+        .stats-card-large {
+            background: white;
+            color: #333;
+            border-radius: 10px;
+            padding: 1rem 1.5rem;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border-left: 5px solid #6c757d;
+        }
+
+        .stats-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .stats-icon.icon-total {
+            background: linear-gradient(135deg, #7b8a9e 0%, #6c757d 100%);
+        }
+
+        .stats-icon.icon-senang {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+        }
+
+        .stats-icon.icon-sedih {
+            background: linear-gradient(135deg, #17a2b8 0%, #20c997 100%);
+        }
+
+        .stats-icon.icon-marah {
+            background: linear-gradient(135deg, #dc3545 0%, #e83e8c 100%);
+        }
+
+        .stats-icon.icon-takut {
+            background: linear-gradient(135deg, #ffc107 0%, #fd7e14 100%);
+        }
+
+        .stats-content {
+            flex: 1;
+        }
+
+        .stats-content h3 {
+            font-size: 2rem;
             font-weight: 700;
+            margin: 0;
+            color: #333;
+        }
+
+        .stats-content p {
+            margin: 0;
+            color: #999;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .icon-senang {
+            color: #28a745;
+        }
+        
+        .icon-sedih {
+            color: #17a2b8;
+        }
+        
+        .icon-marah {
+            color: #dc3545;
+        }
+        
+        .icon-takut {
+            color: #ffc107;
+        }
+        
+        .icon-total {
+            color: #63919D;
         }
         
         .empty-state {
@@ -193,17 +341,17 @@
             border-radius: 10px;
             margin: 0 5px;
             border: none;
-            color: #667eea;
+            color: #63919D;
         }
         
         .pagination .page-link:hover {
-            background-color: #667eea;
+            background-color: #63919D;
             color: white;
         }
         
         .pagination .page-item.active .page-link {
-            background-color: #667eea;
-            border-color: #667eea;
+            background-color: #63919D;
+            border-color: #63919D;
         }
         
         .modal-content {
@@ -212,7 +360,7 @@
         
         .modal-header {
             border-radius: 15px 15px 0 0;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #63919D 0%, #4a6e77 100%);
             color: white;
         }
         
@@ -226,7 +374,7 @@
         }
         
         .youtube-link {
-            color: #667eea;
+            color: #63919D;
             text-decoration: none;
             font-weight: 600;
         }
@@ -243,62 +391,90 @@
     </style>
 </head>
 <body>
-    <div class="container py-5">
+    <div class="header-section">
+        <div class="container">
         <!-- Header -->
-        <div class="text-center mb-5">
-            <div class="d-flex justify-content-between align-items-center mb-3">
-                <a href="/" class="btn btn-outline-light">
-                    <i class="bi bi-arrow-left"></i> Kembali
-                </a>
-                <h1 class="display-4 flex-grow-1">Riwayat Deteksi</h1>
-                {% if user.is_authenticated %}
-                <div class="dropdown">
-                    <button class="btn btn-outline-light dropdown-toggle" type="button" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false">
-                        <i class="bi bi-person-circle"></i> {{ user.username }}
-                    </button>
-                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
-                        <li><a class="dropdown-item" href="/">
-                            <i class="bi bi-house"></i> Beranda
-                        </a></li>
-                        <li><hr class="dropdown-divider"></li>
-                        <li><a class="dropdown-item text-danger" href="{% url 'users:logout' %}">
-                            <i class="bi bi-box-arrow-right"></i> Logout
-                        </a></li>
-                    </ul>
+            <div class="mb-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div style="flex: 1;"></div>
+                    <h1 class="display-4" style="flex: 0 0 auto; text-align: center;">Riwayat Deteksi</h1>
+                    <div style="flex: 1; display: flex; justify-content: flex-end;">
+                        {% if user.is_authenticated %}
+                        <div class="dropdown">
+                            <button class="btn dropdown-toggle" type="button" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="bi bi-person-circle"></i> {{ user.username }}
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+                                <li><a class="dropdown-item" href="/">
+                                    <i class="bi bi-house"></i> Beranda
+                                </a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item text-danger" href="{% url 'users:logout' %}">
+                                    <i class="bi bi-box-arrow-right"></i> Logout
+                                </a></li>
+                            </ul>
+                        </div>
+                        {% endif %}
+                    </div>
                 </div>
-                {% endif %}
+                <p class="lead text-center">Lihat semua hasil analisis emosi Anda</p>
             </div>
-            <p class="lead">Lihat semua hasil analisis emosi Anda</p>
-        </div>
 
         <!-- Statistics Cards -->
         <div class="row mb-4">
-            <div class="col-md-3 mb-3">
-                <div class="stats-card">
-                    <i class="bi bi-list-check" style="font-size: 2rem;"></i>
-                    <div class="stats-number">{{ stats.total }}</div>
-                    <div>Total Analisis</div>
+            <div class="col-12 mb-3">
+                <div class="stats-card-large">
+                    <div class="stats-icon icon-total">
+                        <i class="bi bi-list-check" style="font-size: 1.5rem; color: white;"></i>
+                    </div>
+                    <div class="stats-content">
+                        <h3>{{ stats.total }}</h3>
+                        <p>Total Analisis</p>
+                    </div>
                 </div>
             </div>
             <div class="col-md-3 mb-3">
-                <div class="stats-card" style="background: linear-gradient(135deg, #28a745 0%, #20c997 100%);">
-                    <i class="bi bi-emoji-smile" style="font-size: 2rem;"></i>
-                    <div class="stats-number">{{ stats.senang }}</div>
-                    <div>Senang</div>
+                <div class="stats-card-compact senang-border">
+                    <div class="stats-icon icon-senang">
+                        <i class="bi bi-emoji-smile" style="font-size: 1.5rem; color: white;"></i>
+                    </div>
+                    <div class="stats-content">
+                        <h3>{{ stats.senang }}</h3>
+                        <p>Senang</p>
+                    </div>
                 </div>
             </div>
             <div class="col-md-3 mb-3">
-                <div class="stats-card" style="background: linear-gradient(135deg, #17a2b8 0%, #20c997 100%);">
-                    <i class="bi bi-emoji-frown" style="font-size: 2rem;"></i>
-                    <div class="stats-number">{{ stats.sedih }}</div>
-                    <div>Sedih</div>
+                <div class="stats-card-compact sedih-border">
+                    <div class="stats-icon icon-sedih">
+                        <i class="bi bi-emoji-frown" style="font-size: 1.5rem; color: white;"></i>
+                    </div>
+                    <div class="stats-content">
+                        <h3>{{ stats.sedih }}</h3>
+                        <p>Sedih</p>
+                    </div>
                 </div>
             </div>
             <div class="col-md-3 mb-3">
-                <div class="stats-card" style="background: linear-gradient(135deg, #dc3545 0%, #e83e8c 100%);">
-                    <i class="bi bi-emoji-angry" style="font-size: 2rem;"></i>
-                    <div class="stats-number">{{ stats.marah }}</div>
-                    <div>Marah</div>
+                <div class="stats-card-compact marah-border">
+                    <div class="stats-icon icon-marah">
+                        <i class="bi bi-emoji-angry" style="font-size: 1.5rem; color: white;"></i>
+                    </div>
+                    <div class="stats-content">
+                        <h3>{{ stats.marah }}</h3>
+                        <p>Marah</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="stats-card-compact takut-border">
+                    <div class="stats-icon icon-takut">
+                        <i class="bi bi-emoji-dizzy" style="font-size: 1.5rem; color: white;"></i>
+                    </div>
+                    <div class="stats-content">
+                        <h3>{{ stats.takut }}</h3>
+                        <p>Takut</p>
+                    </div>
                 </div>
             </div>
         </div>
@@ -309,7 +485,12 @@
                 <form method="GET" action="{% url 'history:history' %}">
                     <div class="row align-items-center">
                         <div class="col-md-6 mb-3 mb-md-0">
-                            <input type="text" name="search" class="form-control search-box" placeholder="🔍 Cari berdasarkan ID, hasil, atau link..." value="{{ search_query }}">
+                            <div class="input-group">
+                                <span class="input-group-text bg-white" style="border-radius: 25px 0 0 25px; border: 2px solid #e0e0e0; border-right: none;">
+                                    <i class="bi bi-search"></i>
+                                </span>
+                                <input type="text" name="search" class="form-control" style="border-radius: 0 25px 25px 0; border: 2px solid #e0e0e0; border-left: none; padding: 12px 20px;" placeholder="Cari berdasarkan ID, hasil, atau link..." value="{{ search_query }}">
+                            </div>
                         </div>
                         <div class="col-md-6">
                             <div class="d-flex gap-2 flex-wrap justify-content-md-end">
@@ -317,20 +498,17 @@
                                     <i class="bi bi-list"></i> Semua
                                 </a>
                                 <a href="?emotion=Senang" class="btn btn-sm btn-outline-success filter-btn {% if emotion_filter == 'Senang' %}active{% endif %}">
-                                    😊 Senang
+                                    Senang
                                 </a>
                                 <a href="?emotion=Sedih" class="btn btn-sm btn-outline-info filter-btn {% if emotion_filter == 'Sedih' %}active{% endif %}">
-                                    😢 Sedih
+                                    Sedih
                                 </a>
                                 <a href="?emotion=Marah" class="btn btn-sm btn-outline-danger filter-btn {% if emotion_filter == 'Marah' %}active{% endif %}">
-                                    😠 Marah
+                                    Marah
                                 </a>
                                 <a href="?emotion=Takut" class="btn btn-sm btn-outline-warning filter-btn {% if emotion_filter == 'Takut' %}active{% endif %}">
-                                    😨 Takut
+                                    Takut
                                 </a>
-                                <button type="submit" class="btn btn-sm btn-primary">
-                                    <i class="bi bi-search"></i> Cari
-                                </button>
                             </div>
                         </div>
                     </div>
@@ -338,11 +516,13 @@
             </div>
         </div>
 
+    <div class="content-section">
+        <div class="container">
         <!-- History List -->
         <div id="historyContainer">
             {% if page_obj %}
                 {% for item in page_obj %}
-                <div class="card shadow-sm mb-3 history-card" data-emotion="{{ item.hasil_deteksi }}" data-id="{{ item.id_cek }}" onclick="showDetail('{{ item.id_cek }}')">
+                <div class="card mb-3 history-card" data-emotion="{{ item.hasil_deteksi }}" data-id="{{ item.id_cek }}" onclick="showDetail('{{ item.id_cek }}')">
                     <div class="card-body">
                         <div class="row align-items-center">
                             <div class="col-md-1 text-center">
@@ -399,8 +579,8 @@
             {% else %}
                 <div class="empty-state">
                     <i class="bi bi-inbox"></i>
-                    <h3 class="mt-3 text-white">Belum Ada Riwayat</h3>
-                    <p class="text-white-50">Mulai analisis emosi untuk melihat riwayat di sini</p>
+                    <h3 class="mt-3" style="color: white;">Belum Ada Riwayat</h3>
+                    <p style="color: rgba(255,255,255,0.8);">Mulai analisis emosi untuk melihat riwayat di sini</p>
                 </div>
             {% endif %}
         </div>
