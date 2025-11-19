@@ -53,7 +53,7 @@ def register_view(request):
         if User.objects.filter(email=email).exists():
             messages.error(request, 'Email sudah terdaftar.')
             return render(request, 'users/register.html') 
-            
+
          # Simpan user baru (default role = user)
         try:
             user = User.objects.create(
@@ -68,7 +68,8 @@ def register_view(request):
             messages.error(request, f'Terjadi kesalahan: {e}')
             return render(request, 'users/register.html')  
 
-
+    # GET request → tampilkan form register
+    return render(request, 'users/register.html')
 
 def register_api(request):
     if request.method == 'POST':
