@@ -30,6 +30,30 @@ def logout_view(request):
     logout(request)
     return redirect('users:login')
 
+def register_view(request):
+    if request.method == 'POST':
+        username = request.POST.get('username')
+        email = request.POST.get('email')
+        password = request.POST.get('password')
+        confirm_password = request.POST.get('confirm_password')
+
+        # Validasi dasar
+        if not all([username, email, password, confirm_password]):
+            messages.error(request, 'Semua kolom harus diisi.')
+            return render(request, 'users/register.html')
+
+        if password != confirm_password:
+            messages.error(request, 'Password dan konfirmasi password tidak cocok.')
+            return render(request, 'users/register.html')
+
+        if User.objects.filter(username=username).exists():
+            messages.error(request, 'Username sudah digunakan.')
+            return render(request, 'users/register.html')
+
+        if User.objects.filter(email=email).exists():
+            messages.error(request, 'Email sudah terdaftar.')
+            return render(request, 'users/register.html')   
+
 
 
 def register_api(request):
