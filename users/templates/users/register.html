@@ -216,3 +216,41 @@
         <div class="form-panel">
             <h1>EmoSense</h1>
             <h2>Create Account</h2>
+
+             <form method="POST">
+                {% csrf_token %}
+                <div class="form-group">
+                    <input type="text" name="username" placeholder="Username" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" name="email" placeholder="Email" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" name="password" placeholder="Password" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" name="confirm_password" placeholder="Confirm Password" required>
+                </div>
+                <button type="submit" class="signup-btn">SIGN UP</button>
+            </form>
+
+            {% if messages %}
+                <ul class="messages">
+                    {% for message in messages %}
+                        <li>{{ message }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        </div>
+
+        <!-- Panel Kanan: Welcome Back -->
+        <div class="welcome-panel">
+            <h2>Welcome Back!</h2>
+            <p>To keep connected with us please login with your personal info</p>
+            <a href="{% url 'users:login' %}">
+                <button type="button" class="signin-btn">SIGN IN</button>
+            </a>
+        </div>
+    </div>
+</body>
+</html>
