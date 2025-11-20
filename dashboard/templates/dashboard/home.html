@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard Admin - Emosense</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
@@ -12,84 +15,82 @@
         }
 
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Poppins', sans-serif;
             background: #f5f6fa;
             display: flex;
             min-height: 100vh;
+            color: #2D3748;
         }
 
         /* Sidebar */
         .sidebar {
             width: 260px;
-            background: linear-gradient(180deg, #1e3c72 0%, #2a5298 100%);
+            background: #63919D;
             color: white;
             position: fixed;
             height: 100vh;
-            box-shadow: 4px 0 15px rgba(0,0,0,0.1);
             z-index: 1000;
         }
 
         .sidebar-header {
-            padding: 30px 20px;
+            padding: 32px 24px;
             border-bottom: 1px solid rgba(255,255,255,0.1);
-            text-align: center;
         }
 
         .sidebar-header h2 {
-            font-size: 26px;
-            margin-bottom: 8px;
-            color: #fff;
-            letter-spacing: 2px;
-            font-weight: 700;
+            font-size: 24px;
+            margin-bottom: 4px;
+            color: #FFFFFF;
+            letter-spacing: 1px;
+            font-weight: 600;
         }
 
         .sidebar-header p {
             font-size: 13px;
-            color: rgba(255,255,255,0.8);
-            font-weight: 300;
+            color: rgba(255,255,255,0.75);
+            font-weight: 600;
+        }
+
+        .sidebar-header p {
+            font-size: 13px;
+            color: rgba(255,255,255,0.75);
+            font-weight: 400;
         }
 
         .sidebar-menu {
-            padding: 20px 0;
+            padding: 24px 0;
         }
 
         .sidebar-menu a {
-            display: flex;
-            align-items: center;
-            padding: 16px 25px;
-            color: rgba(255,255,255,0.9);
+            display: block;
+            padding: 14px 24px;
+            color: rgba(255,255,255,0.85);
             text-decoration: none;
-            transition: all 0.3s ease;
-            border-left: 4px solid transparent;
-            font-size: 15px;
+            transition: all 0.2s ease;
+            border-left: 3px solid transparent;
+            font-size: 14px;
+            font-weight: 500;
         }
 
         .sidebar-menu a:hover {
             background: rgba(255,255,255,0.1);
-            border-left-color: #5F8D99;
-            padding-left: 30px;
+            color: #FFFFFF;
+            border-left-color: #FFFFFF;
         }
 
         .sidebar-menu a.active {
-            background: rgba(76, 175, 80, 0.2);
-            border-left-color: #5F8D99;
-            color: #fff;
+            background: rgba(255,255,255,0.15);
+            border-left-color: #FFFFFF;
+            color: #FFFFFF;
             font-weight: 600;
-        }
-
-        .sidebar-menu a .icon {
-            font-size: 20px;
-            margin-right: 15px;
-            width: 25px;
-            text-align: center;
         }
 
         /* Main content */
         .main-content {
             margin-left: 260px;
             flex: 1;
-            padding: 30px;
-            background: #f5f6fa;
+            padding: 32px;
+            background: #F8F9FA;
         }
 
         /* Header */
@@ -133,8 +134,8 @@
         }
 
         .stat-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
         }
 
         .stat-content h3 {
@@ -189,7 +190,7 @@
         }
 
         thead {
-            background: #f8f9fa;
+            background: #F7FAFC;
         }
 
         th {
@@ -336,6 +337,28 @@
             transition: all 0.3s ease;
         }
         
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .sidebar {
+                width: 220px;
+            }
+            .main-content {
+                margin-left: 220px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+            .main-content {
+                margin-left: 0;
+                padding: 20px;
+            }
+            .tables-section {
+                grid-template-columns: 1fr;
+            }
+        }
     </style>
 </head>
 
@@ -349,16 +372,16 @@
         </div>
         <nav class="sidebar-menu">
             <a href="#" class="active">
-                <span>Dashboard</span>
+                Dashboard
             </a>
             <a href="#">
-                <span>Kelola User</span>
+                Kelola User
             </a>
             <a href="#">
-                <span>Kelola History</span>
+                Kelola History
             </a>
             <a href="#">
-                <span>Logout</span>
+                Logout
             </a>
         </nav>
     </aside>
@@ -379,23 +402,21 @@
         <!-- Page Header -->
         <div class="page-header">
             <h1>Selamat Datang, {{ user.username }}!</h1>
-            <p>Role : {{ user.role|title }} | Dashboard Admin Emosense - Sistem Deteksi Emosi</p>
+            <p>Dashboard Admin Emosense - Sistem Deteksi Emosi</p>
         </div>
 
         <!-- Statistics Cards -->
         <div class="stats-grid">
             <div class="stat-card">
-                <div class="stat-icon users">👥</div>
                 <div class="stat-content">
-                    <r3>Total Akun Terdaftar</r3>
+                    <h3>Total Akun Terdaftar</h3>
                     <div class="stat-number">{{ total_users }}</div>
                 </div>
             </div>
 
             <div class="stat-card">
-                <div class="stat-icon detections">🎭</div>
                 <div class="stat-content">
-                    <r3>Total Deteksi Emosi</r3>
+                    <h3>Total Deteksi Emosi</h3>
                     <div class="stat-number">{{ total_cek_emosi }}</div>
                 </div>
             </div>
@@ -406,10 +427,7 @@
             <!-- Recent Users Table -->
             <div class="table-card">
                 <div class="table-header">
-                    <h2>
-                        <span class="icon">👥</span>
-                        User Terbaru (5 Terakhir)
-                    </h2>
+                    <h2>User Terbaru (5 Terakhir)</h2>
                 </div>
                 
                 <div class="table-wrapper">
@@ -438,7 +456,6 @@
                     </table>
                     {% else %}
                     <div class="no-data">
-                        <div class="no-data-icon">👤</div>
                         <p>Belum ada data user terdaftar</p>
                     </div>
                     {% endif %}
@@ -448,10 +465,7 @@
             <!-- Recent Detections Table -->
             <div class="table-card">
                 <div class="table-header">
-                    <h2>
-                        <span class="icon">🎭</span>
-                        Deteksi Emosi Terbaru (5 Terakhir)
-                    </h2>
+                    <h2>Deteksi Emosi Terbaru (5 Terakhir)</h2>
                 </div>
                 
                 <div class="table-wrapper">
@@ -480,7 +494,6 @@
                     </table>
                     {% else %}
                     <div class="no-data">
-                        <div class="no-data-icon">🎭</div>
                         <p>Belum ada data deteksi emosi</p>
                     </div>
                     {% endif %}
