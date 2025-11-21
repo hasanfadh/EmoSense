@@ -128,6 +128,11 @@
             background: linear-gradient(135deg, #ffc107 0%, #fd7e14 100%);
             color: white;
         }
+
+        .emotion-netral {
+            background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+            color: white;
+        }
         
         .btn-primary {
             background: #63919D;
@@ -239,6 +244,14 @@
 
         .stats-card-compact.takut-border {
             border-left-color: #ffc107;
+        }
+
+        .stats-card-compact.netral-border {
+            border-left-color: #6c757d;
+        }
+
+        .icon-netral {
+            background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
         }
 
         .stats-card-large {
@@ -434,6 +447,7 @@
 
         <!-- Statistics Cards -->
         <div class="row mb-4">
+            <!-- Total Analisis - Full Width -->
             <div class="col-12 mb-3">
                 <div class="stats-card-large">
                     <div class="stats-icon icon-total">
@@ -445,7 +459,9 @@
                     </div>
                 </div>
             </div>
-            <div class="col-md-3 mb-3">
+            
+            <!-- 5 Emotion Cards - Equal Width -->
+            <div class="col mb-3">
                 <div class="stats-card-compact senang-border">
                     <div class="stats-icon icon-senang">
                         <i class="bi bi-emoji-smile" style="font-size: 1.5rem; color: white;"></i>
@@ -456,7 +472,8 @@
                     </div>
                 </div>
             </div>
-            <div class="col-md-3 mb-3">
+            
+            <div class="col mb-3">
                 <div class="stats-card-compact sedih-border">
                     <div class="stats-icon icon-sedih">
                         <i class="bi bi-emoji-frown" style="font-size: 1.5rem; color: white;"></i>
@@ -467,7 +484,8 @@
                     </div>
                 </div>
             </div>
-            <div class="col-md-3 mb-3">
+            
+            <div class="col mb-3">
                 <div class="stats-card-compact marah-border">
                     <div class="stats-icon icon-marah">
                         <i class="bi bi-emoji-angry" style="font-size: 1.5rem; color: white;"></i>
@@ -478,7 +496,8 @@
                     </div>
                 </div>
             </div>
-            <div class="col-md-3 mb-3">
+            
+            <div class="col mb-3">
                 <div class="stats-card-compact takut-border">
                     <div class="stats-icon icon-takut">
                         <i class="bi bi-emoji-dizzy" style="font-size: 1.5rem; color: white;"></i>
@@ -486,6 +505,18 @@
                     <div class="stats-content">
                         <h3>{{ stats.takut }}</h3>
                         <p>Takut</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col mb-3">
+                <div class="stats-card-compact netral-border">
+                    <div class="stats-icon icon-netral">
+                        <i class="bi bi-emoji-neutral" style="font-size: 1.5rem; color: white;"></i>
+                    </div>
+                    <div class="stats-content">
+                        <h3>{{ stats.netral }}</h3>
+                        <p>Netral</p>
                     </div>
                 </div>
             </div>
@@ -521,6 +552,9 @@
                                 <a href="?emotion=Takut" class="btn btn-sm btn-outline-warning filter-btn {% if emotion_filter == 'Takut' %}active{% endif %}">
                                     Takut
                                 </a>
+                                <a href="?emotion=Netral" class="btn btn-sm btn-outline-secondary filter-btn {% if emotion_filter == 'Netral' %}active{% endif %}">
+                                    Netral
+                                </a>
                             </div>
                         </div>
                     </div>
@@ -543,6 +577,7 @@
                                     {% elif item.hasil_deteksi == 'Sedih' %}😢
                                     {% elif item.hasil_deteksi == 'Marah' %}😠
                                     {% elif item.hasil_deteksi == 'Takut' %}😨
+                                    {% elif item.hasil_deteksi == 'Netral' %}😐
                                     {% endif %}
                                 </div>
                             </div>
@@ -674,7 +709,8 @@
                         'Senang': '😊',
                         'Sedih': '😢',
                         'Marah': '😠',
-                        'Takut': '😨'
+                        'Takut': '😨',
+                        'Netral': '😐'
                     };
                     
                     let detailScores = '';
@@ -781,7 +817,8 @@
                 'Senang': 'bg-success',
                 'Sedih': 'bg-info',
                 'Marah': 'bg-danger',
-                'Takut': 'bg-warning'
+                'Takut': 'bg-warning',
+                'Netral': 'bg-secondary'
             };
             return classes[emotion] || 'bg-secondary';
         }
