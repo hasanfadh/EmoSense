@@ -369,11 +369,7 @@
             margin: 0 0 4px 0;
             color: #1a1a1a;
         }
-        .history-emotion-text .confidence {
-            font-size: 13px;
-            color: #20C374;
-            font-weight: 600;
-        }
+
         .history-info {
             display: flex;
             flex-direction: column;
@@ -382,6 +378,7 @@
             padding-bottom: 16px;
             border-bottom: 1px solid #f3f4f6;
         }
+
         .history-info-item {
             display: flex;
             align-items: center;
@@ -389,6 +386,7 @@
             font-size: 13px;
             color: #6c757d;
         }
+        
         .history-info-item i {
             color: #9ca3af;
             width: 16px;
@@ -739,7 +737,6 @@
 </div>
                     <div class="history-emotion-text">
                         <h4>{{ item.hasil_deteksi }}</h4>
-                        <span class="confidence">{{ item.confidence_score|floatformat:1 }}% confidence</span>
                     </div>
                 </div>
                 
@@ -876,10 +873,7 @@
                             <span>${new Date(data.tanggal).toLocaleString('id-ID')}</span>
                         </div>
                         
-                        <div class="detail-row">
-                            <strong>Confidence Score</strong>
-                            <span style="color: #20C374; font-weight: 700;">${data.confidence_score.toFixed(1)}%</span>
-                        </div>
+                        
                         
                         ${data.link_yt ? `
                         <div class="detail-row">
