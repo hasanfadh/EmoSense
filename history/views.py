@@ -49,7 +49,7 @@ def history_list(request):
         emotions = emotions.filter(tanggal__lte=date_to)
 
     # Pagination
-    paginator = Paginator(emotions, 10)
+    paginator = Paginator(emotions, 9)
     page_number = request.GET.get('page')
     page_obj = paginator.get_page(page_number)
 
@@ -60,6 +60,8 @@ def history_list(request):
         'sedih': emotions.filter(hasil_deteksi='Sedih').count(),
         'marah': emotions.filter(hasil_deteksi='Marah').count(),
         'takut': emotions.filter(hasil_deteksi='Takut').count(),
+        'netral': emotions.filter(hasil_deteksi='Netral').count(),
+        
     }
     
     context = {
@@ -201,5 +203,5 @@ def history_stats_api(request):
         'total': emotions.count(),
     }
     
-    return JsonResponse(data)
+    return JsonResponse(data)   
     
