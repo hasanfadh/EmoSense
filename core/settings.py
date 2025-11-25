@@ -163,4 +163,4 @@ MAX_YOUTUBE_COMMENTS = 500  # Batas maksimal komentar yang diambil
 # ========================================
 ML_MODEL_PATH = os.path.join(BASE_DIR, 'ml_model', 'best_model.pt')
 ML_TOKENIZER_PATH = os.path.join(BASE_DIR, 'ml_model', 'emotion_tokenizer')
-EMOTION_LABELS = ["Senang", "Sedih", "Marah", "Takut"]
+EMOTION_LABELS = ["Senang", "Marah", "Sedih", "Takut", "Netral"]

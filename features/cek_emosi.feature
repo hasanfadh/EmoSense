@@ -4,7 +4,7 @@ Feature: Cek Emosi dari Komentar YouTube
   So that I can know the emotional tendency from the video comments
 
   Scenario: Analisis emosi dari komentar YouTube
-    Given I am on "halaman_beranda"
+    Given I am on "cek_emosi"
     Then I should see "Analisis emosi dari komentar YouTube menggunakan AI"
 
     When I fill in "youtube_url" with "https://www.youtube.com/watch?v=Sq1s564ukTI"

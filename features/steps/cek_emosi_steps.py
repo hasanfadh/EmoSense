@@ -7,7 +7,7 @@ from selenium.webdriver.support import expected_conditions as EC
 from webdriver_manager.chrome import ChromeDriverManager
 import time
 
-@given('I am on "halaman_beranda"')
+@given('I am on "cek_emosi"')
 def step_impl(context):
     context.driver = webdriver.Chrome(service=Service(ChromeDriverManager().install()))
     context.driver.get("http://127.0.0.1:8000/")  # pastikan server Django berjalan

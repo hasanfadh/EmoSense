@@ -32,16 +32,48 @@
             transform: translateY(-5px);
         }
         
-        .nav-tabs .nav-link {
-            border-radius: 10px 10px 0 0;
-            font-weight: 600;
-            color: #667eea;
+        .top-navbar {
+            background: white;
+            padding: 16px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+        }
+
+        .navbar-brand {
+            font-size: 22px;
+            font-weight: 700;
+            color: #1a1a1a;
+        }
+
+        .navbar-brand span {
+            color: #5B8A94;
+        }
+
+        .navbar-subtitle {
+            font-size: 11px;
+            color: #6c757d;
+            display: block;
+            margin-top: -4px;
+            font-weight: 400;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #6c757d;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            transition: color 0.2s;
         }
         
-        .nav-tabs .nav-link.active {
-            background-color: #667eea;
-            color: white;
+        .nav-links a:hover, .nav-links a.active {
+            color: #1a1a1a;
         }
+
         .dropdown-toggle {
             border-radius: 25px;
             padding: 8px 20px;
@@ -183,18 +215,23 @@
             color: white;
         }
 
-        .emotion-sedih {
-            background: linear-gradient(135deg, #17a2b8 0%, #20c997 100%);
-            color: white;
-        }
-
         .emotion-marah {
             background: linear-gradient(135deg, #dc3545 0%, #e83e8c 100%);
             color: white;
         }
 
+        .emotion-sedih {
+            background: linear-gradient(135deg, #17a2b8 0%, #20c997 100%);
+            color: white;
+        }
+
         .emotion-takut {
             background: linear-gradient(135deg, #ffc107 0%, #fd7e14 100%);
+            color: white;
+        }
+
+        .emotion-netral {
+            background: linear-gradient(135deg, #6c757d 0%, #95a5a6 100%);
             color: white;
         }
 
@@ -227,55 +264,42 @@
     
 </head>
 <body>
+    <nav class="top-navbar">
+        <div class="container-fluid" style="max-width: 1200px; margin: 0 auto; padding: 0 20px;">
+            <div class="d-flex justify-content-between align-items-center">
+                <div class="navbar-brand">
+                    Emo<span>Sense</span>
+                    <span class="navbar-subtitle">Emotion Analytics</span>
+                </div>
+                <div class="nav-links">
+                    <a href="/">Home</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
     <div class="container py-5">
         <!-- Header -->
         <div class="text-center mb-5">
-            <div class="d-flex justify-content-between align-items-center mb-3">
-                <h1 class="display-4 flex-grow-1">Deteksi Emosi</h1>
-                {% if user.is_authenticated %}
-                <div class="dropdown">
-                    <button class="btn btn-outline-light dropdown-toggle" type="button" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false">
-                        <i class="bi bi-person-circle"></i> {{ user.username }}
-                    </button>
-                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
-                        <li><a class="dropdown-item" href="{% url 'history:list' %}">
-                            <i class="bi bi-clock-history"></i> Riwayat
-                        </a></li>
-                        <li><hr class="dropdown-divider"></li>
-                        <li><a class="dropdown-item text-danger" href="{% url 'users:logout' %}">
-                            <i class="bi bi-box-arrow-right"></i> Logout
-                        </a></li>
-                    </ul>
-                </div>
-                {% endif %}
-            </div>
-            
+            <h1 class="display-4">Deteksi Emosi</h1>
             <p class="lead text-muted">
                 Analisis emosi dari komentar YouTube menggunakan AI
             </p>
-
-            {% comment %} {% if not user.is_authenticated %}
-            <div class="alert alert-warning mt-3">
-                <i class="bi bi-info-circle"></i>
-                <strong>Informasi:</strong> Anda belum login. Hasil analisis tidak akan tersimpan.
-                <a href="{% url 'users:login' %}" class="alert-link">Login sekarang</a> untuk menyimpan riwayat.
-            </div>
-            {% else %}
-            <div class="alert alert-success mt-3">
-                <i class="bi bi-check-circle"></i>
-                <strong>Hai, {{ user.username }}!</strong> Hasil analisis akan otomatis tersimpan ke riwayat Anda.
-                <a href="{% url 'history:list' %}" class="alert-link">Lihat Riwayat</a>
-            </div>
-            {% endif %} {% endcomment %}
-
         </div>
+
         <!-- YouTube Input Form -->
         <div class="card shadow-sm">
             <div class="card-body p-4">
                 <h4 class="card-title mb-4">Link Video YouTube</h4>
                 <form id="youtubeForm">
-                    {% csrf_token %}
-                    {{ youtube_form.as_p }}
+                    <div class="mb-3">
+                        <label for="youtube_url" class="form-label">URL YouTube</label>
+                        <input type="url" class="form-control" id="youtube_url" name="youtube_url" placeholder="https://www.youtube.com/watch?v=..." required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="max_comments" class="form-label">Maksimal Komentar</label>
+                        <input type="number" class="form-control" id="max_comments" name="max_comments" value="50" min="1" max="100">
+                    </div>
                     <button type="submit" class="btn btn-danger btn-lg w-100" id="analyzeYoutubeBtn">
                         <i class="bi bi-youtube"></i> Analisis Komentar
                     </button>
@@ -310,11 +334,6 @@
                                     <div id="confidenceBar" class="progress-bar bg-success" role="progressbar" style="width: 0%"></div>
                                 </div>
                             </div>
-                            {% comment %} <div id="savedInfo" class="alert alert-success mt-3" style="display: none;">
-                                <i class="bi bi-check-circle"></i>
-                                <span id="savedMessage"></span>
-                                <a href="{% url 'history:list' %}" id="viewHistoryLink" class="alert-link">Lihat Riwayat</a>
-                            </div> {% endcomment %}
                         </div>
 
                         <!-- Detailed Scores -->
@@ -341,15 +360,6 @@
                         <button class="btn btn-outline-primary" onclick="resetForm()">
                             <i class="bi bi-arrow-clockwise"></i> Analisis Lagi
                         </button>
-                        {% comment %} {% if user.is_authenticated %}
-                            <a href="{% url 'history:list' %}" class="btn btn-success">
-                                <i class="bi bi-clock-history"></i> Lihat Riwayat Saya
-                            </a>
-                        {% else %}
-                            <a href="{% url 'users:login' %}" class="btn btn-warning">
-                                <i class="bi bi-box-arrow-in-right"></i> Login untuk Simpan Hasil
-                            </a>
-                        {% endif %} {% endcomment %}
                     </div>
                 </div>
             </div>
@@ -368,14 +378,17 @@
                         <button class="btn btn-sm btn-outline-success filter-btn" data-filter="Senang">
                             Senang
                         </button>
-                        <button class="btn btn-sm btn-outline-info filter-btn" data-filter="Sedih">
-                            Sedih
-                        </button>
                         <button class="btn btn-sm btn-outline-danger filter-btn" data-filter="Marah">
                             Marah
                         </button>
+                        <button class="btn btn-sm btn-outline-info filter-btn" data-filter="Sedih">
+                            Sedih
+                        </button>
                         <button class="btn btn-sm btn-outline-warning filter-btn" data-filter="Takut">
                             Takut
+                        </button>
+                        <button class="btn btn-sm btn-outline-secondary filter-btn" data-filter="Netral">
+                            Netral
                         </button>
                     </div>
 
@@ -394,6 +407,9 @@
     <script>
         let emotionChart = null;
         let commentsData = [];
+
+        // Urutan emosi yang diinginkan
+        const EMOTION_ORDER = ['Senang', 'Marah', 'Sedih', 'Takut', 'Netral'];
 
         // Handle YouTube Form Submit
         document.getElementById('youtubeForm').addEventListener('submit', function(e) {
@@ -449,13 +465,30 @@
             document.getElementById('analyzeYoutubeBtn').disabled = false;
         }
         
+        function sortEmotionScores(scores) {
+            const sortedScores = {};
+            EMOTION_ORDER.forEach(emotion => {
+                if (scores.hasOwnProperty(emotion)) {
+                    sortedScores[emotion] = scores[emotion];
+                }
+            });
+            // Tambahkan emosi lain yang tidak ada dalam order (jika ada)
+            Object.keys(scores).forEach(emotion => {
+                if (!sortedScores.hasOwnProperty(emotion)) {
+                    sortedScores[emotion] = scores[emotion];
+                }
+            });
+            return sortedScores;
+        }
+
         function displayResult(data, type) {
             // Set emotion icon & label
             const emotionIcons = {
                 'Senang': '😊',
-                'Sedih': '😢',
                 'Marah': '😠',
-                'Takut': '😨'
+                'Sedih': '😢',
+                'Takut': '😨',
+                'Netral': '😐'
             };
 
             document.getElementById('emotionIcon').textContent = emotionIcons[data.emotion];
@@ -466,15 +499,17 @@
             document.getElementById('confidenceScore').textContent = confidence + '%';
             document.getElementById('confidenceBar').style.width = confidence + '%';
 
+            // Sort emotion scores according to the desired order
+            const sortedScores = sortEmotionScores(data.all_scores);
 
             // Display detailed scores
             let scoresHtml = '';
-            for (const [emotion, score] of Object.entries(data.all_scores)) {
+            for (const [emotion, score] of Object.entries(sortedScores)) {
                 const percentage = score.toFixed(1);
                 scoresHtml += `
                     <div class="mb-3">
                         <div class="d-flex justify-content-between mb-1">
-                            <span>${emotion}</span>
+                            <span>${emotionIcons[emotion]} ${emotion}</span>
                             <strong>${percentage}%</strong>
                         </div>
                         <div class="progress" style="height: 25px;">
@@ -501,23 +536,8 @@
                 document.getElementById('commentsSection').style.display = 'none';
             }
 
-            // Show saved info
-            /*
-            if (data.saved) {
-                document.getElementById('savedInfo').style.display = 'block';
-                document.getElementById('savedMessage').textContent = data.message;
-                // Update link riwayat jika ada
-                const historyLink = document.getElementById('viewHistoryLink');
-                if (historyLink) {
-                    historyLink.href = '/history/riwayat/'; // sesuaikan URL-mu
-                }
-            } else {
-                document.getElementById('savedInfo').style.display = 'none';
-            }
-            */
-
-            // Create chart
-            createChart(data.all_scores);
+            // Create chart with sorted scores
+            createChart(sortedScores);
 
             // Show result section
             document.getElementById('resultSection').style.display = 'block';
@@ -527,9 +547,10 @@
         function displayComments(comments, filter = 'all') {
             const emotionIcons = {
                 'Senang': '😊',
-                'Sedih': '😢',
                 'Marah': '😠',
-                'Takut': '😨'
+                'Sedih': '😢',
+                'Takut': '😨',
+                'Netral': '😐'
             };
 
             const filteredComments = filter === 'all' 
@@ -585,9 +606,10 @@
         function getProgressBarClass(emotion) {
             const classes = {
                 'Senang': 'bg-success',
-                'Sedih': 'bg-info',
                 'Marah': 'bg-danger',
-                'Takut': 'bg-warning'
+                'Sedih': 'bg-info',
+                'Takut': 'bg-warning',
+                'Netral': 'bg-secondary'
             };
             return classes[emotion] || 'bg-secondary';
         }
@@ -603,18 +625,24 @@
             const labels = Object.keys(scores);
             const data = Object.values(scores);
 
+            // Colors matching the emotion order
+            const colorMap = {
+                'Senang': 'rgba(40, 167, 69, 0.8)',
+                'Marah': 'rgba(220, 53, 69, 0.8)',
+                'Sedih': 'rgba(23, 162, 184, 0.8)',
+                'Takut': 'rgba(255, 193, 7, 0.8)',
+                'Netral': 'rgba(108, 117, 125, 0.8)'
+            };
+
+            const backgroundColor = labels.map(label => colorMap[label] || 'rgba(128, 128, 128, 0.8)');
+
             emotionChart = new Chart(ctx, {
                 type: 'doughnut',
                 data: {
                     labels: labels,
                     datasets: [{
                         data: data,
-                        backgroundColor: [
-                            'rgba(40, 167, 69, 0.8)',
-                            'rgba(23, 162, 184, 0.8)',
-                            'rgba(220, 53, 69, 0.8)',
-                            'rgba(255, 193, 7, 0.8)'
-                        ],
+                        backgroundColor: backgroundColor,
                         borderWidth: 2
                     }]
                 },

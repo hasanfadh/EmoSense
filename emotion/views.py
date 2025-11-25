@@ -60,9 +60,10 @@ def analyze_youtube(request):
         # Analisis emosi untuk setiap komentar
         emotion_counts = {
             'Senang': 0,
-            'Sedih': 0,
             'Marah': 0,
-            'Takut': 0
+            'Sedih': 0,
+            'Takut': 0,
+            'Netral': 0
         }
         
         all_confidences = []
