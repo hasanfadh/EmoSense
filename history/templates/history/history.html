@@ -43,14 +43,21 @@
             align-items: center;
         }
         .nav-links a {
-            color: #E8EBED;
+            color: #e3e3e3;
             text-decoration: none;
             font-size: 15px;
             font-weight: 500;
             transition: color 0.2s;
         }
         .nav-links a:hover, .nav-links a.active {
-            color: #E8EBED;
+            color: #ffffff;
+        }
+        .user-name {
+            color: #e3e3e3;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            margin-right: 8px;
         }
         .user-menu {
             position: relative;
@@ -591,13 +598,18 @@
                     <a href="{% url 'history:history' %}" class="active">Riwayat</a>
                 </div>
                 {% if user.is_authenticated %}
-                <div class="user-menu">
-                    <img src="https://ui-avatars.com/api/?name={{ user.username }}&background=5B8A94&color=fff" alt="User" class="user-avatar" onclick="toggleUserMenu()">
-                    <div class="user-dropdown" id="userDropdown">
-                        <a href="{% url 'users:logout' %}">
-                            <i class="bi bi-box-arrow-right"></i>
-                            Logout
-                        </a>
+                <div class="d-flex align-items-center gap-2">
+                    <div class="user-name">
+                        Hi, {{ user.username }}                
+                    </div>
+                    <div class="user-menu">
+                        <img src="https://ui-avatars.com/api/?name={{ user.username }}&background=5B8A94&color=fff" alt="User" class="user-avatar" onclick="toggleUserMenu()">
+                        <div class="user-dropdown" id="userDropdown">
+                            <a href="{% url 'users:logout' %}">
+                                <i class="bi bi-box-arrow-right"></i>
+                                Logout
+                            </a>
+                        </div>
                     </div>
                 </div>
                 {% endif %}
@@ -841,8 +853,7 @@
                     let detailScores = '';
                     const scores = typeof data.detail_hasil === 'string' ? JSON.parse(data.detail_hasil) : data.detail_hasil;
                     
-                    // ✅ INI YANG PENTING - PAKSA SEMUA EMOSI MUNCUL TERMASUK NETRAL
-                    const emotionOrder = ['Senang', 'Sedih', 'Marah', 'Takut', 'Netral'];
+                    const emotionOrder = ['Senang', 'Marah', 'Sedih', 'Takut', 'Netral'];
 
                     for (const emotion of emotionOrder) {
                         const score = scores[emotion] || 0;

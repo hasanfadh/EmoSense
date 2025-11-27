@@ -6,7 +6,6 @@ from django.db.models import Q, Count
 from django.contrib import messages
 from emotion.models import CekEmosi
 from emotion.forms import TextEmotionForm, YouTubeEmotionForm
-from ml_model.load_model import predict_emotion
 from datetime import datetime, timedelta
 import json
 import csv

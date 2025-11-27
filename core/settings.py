@@ -142,9 +142,9 @@ STATICFILES_DIRS = [os.path.join(BASE_DIR, 'static')]
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 AUTH_USER_MODEL = 'users.User'
 # Authentication Settings
-# LOGIN_URL = '/auth/login/'  # URL login kamu
-# LOGIN_REDIRECT_URL = '/'     # Redirect setelah login berhasil
-# LOGOUT_REDIRECT_URL = '/auth/login/'  # Redirect setelah logout
+LOGIN_URL = '/auth/login/'  # URL login kamu
+LOGIN_REDIRECT_URL = '/'     # Redirect setelah login berhasil
+LOGOUT_REDIRECT_URL = '/auth/login/'  # Redirect setelah logout
 
 # ========================================
 # GOOGLE API CONFIGURATION
