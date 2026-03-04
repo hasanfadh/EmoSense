@@ -146,12 +146,6 @@ LOGIN_URL = '/auth/login/'  # URL login kamu
 LOGIN_REDIRECT_URL = '/'     # Redirect setelah login berhasil
 LOGOUT_REDIRECT_URL = '/auth/login/'  # Redirect setelah logout
 
-# ========================================
-# GOOGLE API CONFIGURATION
-# ========================================
-# Google API credentials untuk YouTube Data API
-GOOGLE_API_KEY = 'AIzaSyApQIkmANT_omqYqU52oOIWAjQHOOPOAwU' 
-
 
 # YouTube API Configuration
 YOUTUBE_API_SERVICE_NAME = 'youtube'
